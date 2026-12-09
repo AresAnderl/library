@@ -9,46 +9,24 @@
 <body>
     <h1>Perosnal Library</h1>
     <div class="form-container">
-        <form class="book-form"> 
-            <div>
-                <label for="book-name">Book Name</label>
-                <input type="text" name="" id="book-name">
-            </div>
-        <form> 
-            <div>
-                <label for="book-author">Author</label>
-                <input type="text" name="" id="book-author">
-            </div>
-        <form> 
-            <div>
-                <label for="book-year">Release year</label>
-                <input type="text" name="" id="book-year">
-            </div>
-        <form> 
-            <div>
-                <label for="book-pages">Total pages</label>
-                <input type="text" name="" id="book-pages">
-            </div>
-        <form> 
-            <div>
-                <label for="book-status">Read?</label>
-                <input type="checkbox" name="" id="book-year">
-            </div>
-            <button type="submit" class="add-book">
-                Add New Book
-            </button>
-        </form>
+        <form class="book-form"></form>
+
+        <button class="display-book-form">Add a New Book</button>
     </div>
 
     <div class="books-container">
         <table>
+            <thead>
+
                 <tr>
                     <th>Tible</th>
                     <th>Author</th>
                     <th>Year</th>
                     <th>Pages</th>
                     <th>Status</th>
+                    <th>Delete?</th>
                 </tr>
+            </thead>
                 <tbody class="library">
 
                 </tbody>
