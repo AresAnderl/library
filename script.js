@@ -42,7 +42,7 @@ const appendNewBook = function (library) {
   <td>${library.author}</td>
   <td>${library.year}</td>
   <td>${library.pages}</td>
-  <td><button>${library.read || library.read ? "read" : "not read yet"}</button></td>
+  <td><button class="status">${library.read || library.read ? "read" : "not read yet"}</button></td>
   <td><button class="delete" >Delete Book</button></td>
   </tr>
   `;
@@ -52,10 +52,14 @@ const appendNewBook = function (library) {
 
 // event listener to gather data from book form
 
-bookForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
+bookForm.addEventListener("click", (e) => {
   // select elements
+
+  const createNewBook = e.target.closest(".add-book");
+
+  if (!createNewBook) {
+    return;
+  }
 
   const bookName = document.querySelector("#book-name");
   const bookAuthor = document.querySelector("#book-author");
@@ -79,6 +83,12 @@ bookForm.addEventListener("submit", (e) => {
   bookPages.value = "";
   bookYear.value = "";
   bookRead.checked = false;
+
+  // close form and change isFormActive to false
+  const formDiv = e.target.closest(".added-form");
+  console.log(formDiv);
+  formDiv.remove();
+  isFormOnPage = false;
 });
 
 // toggle between addButton and form:
@@ -88,9 +98,8 @@ const addBookForm = function () {
     return;
   }
 
-  bookForm.classList.add("form-added");
-
   const form = ` 
+          <div class="added-form">
             <div>
                 <label for="book-name">Book Name</label>
                 <input type="text" name="" id="book-name">
@@ -114,6 +123,8 @@ const addBookForm = function () {
             <button type="submit" class="add-book">
                 Add New Book
             </button>
+          </div>
+
     `;
 
   bookForm.insertAdjacentHTML("afterbegin", form);
@@ -135,8 +146,18 @@ const deleteBook = function (e) {
   row.remove();
 };
 
+const changeStatus = function (e) {
+  const status = e.target.closest(".status");
+  if (status.textContent === "read") {
+    status.textContent = "not read yet";
+  } else {
+    status.textContent = "read";
+  }
+};
+
 newBookBtn.addEventListener("click", addBookForm);
 booksContainer.addEventListener("click", deleteBook);
+booksContainer.addEventListener("click", changeStatus);
 
 const book1 = new Book("1984", "George Orwell", "1950", "2000", true);
 const book2 = new Book("1984", "George Orwell", "1950", "2000", true);
